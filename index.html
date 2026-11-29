@@ -127,7 +127,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .tab-btn svg{width:22px;height:22px;flex:0 0 22px}
 .tab-btn.active{color:var(--accent);background:var(--soft)}
 .tab-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(8px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center;opacity:0;pointer-events:auto;cursor:pointer;transition:opacity .2s ease,transform .2s ease}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* ---- First-run animated tutorial ---- */
 #tutorialDlg{overflow:hidden}
@@ -212,10 +212,10 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:v
       <div class="tbox"><b id="tS">0</b><span>Secs</span></div>
     </div>
     <div class="stats">
-      <div class="stat"><label>Money saved</label><strong id="moneySaved">£0.00</strong><p id="moneyNote">Based on your daily spend</p></div>
-      <div class="stat"><label>Puffs avoided</label><strong id="puffsAvoided">0</strong><p id="puffsNote">0 per day</p></div>
+      <div class="stat"><label>Money saved · this streak</label><strong id="moneySaved">£0.00</strong><p id="moneyNote">Based on your daily spend</p></div>
+      <div class="stat"><label>Puffs avoided · this streak</label><strong id="puffsAvoided">0</strong><p id="puffsNote">0 per day</p></div>
       <div class="stat"><label>Cravings beaten</label><strong id="cravingsBeaten">0</strong><p>Tap +1 when you ride one out</p><button class="btn ghost" id="beatBtn" style="margin-top:10px;width:100%">+ I beat a craving</button></div>
-      <div class="stat"><label>Lifetime total</label><strong id="lifetimeTotal">0 days</strong><p id="bestStreak">Best streak: 0 days</p></div>
+      <div class="stat"><label>Lifetime total</label><strong id="lifetimeTotal">0 days</strong><p id="bestStreak">Best streak: 0 days</p><p id="lifetimeMoney">Lifetime: £0.00 saved · 0 puffs avoided</p></div>
     </div>
     <button class="btn secondary full" data-nav="sos" style="margin-top:14px">Craving right now? Go to SOS</button>
   </div>
@@ -287,6 +287,10 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:v
       <button class="btn full" id="saveCheckin">Save today's check-in</button>
       <p id="checkinSaved" style="color:var(--accent);font-weight:600;font-size:14px;margin:10px 0 0"></p>
     </div>
+  </section>
+  <section>
+    <div class="sec-head"><h2>Past check-ins</h2><span>Newest first</span></div>
+    <div class="card"><ul class="history" id="checkinHistory" style="margin:0;padding-left:18px"></ul></div>
   </section>
   </div><!-- /page-checkin -->
 
@@ -369,7 +373,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:v
     <div class="tut-step active" data-tut-page="home">
       <div class="tut-scene"><svg viewBox="0 0 150 150" width="132" height="132" aria-hidden="true"><g class="tut-sun" opacity=".9"><circle cx="122" cy="26" r="10" fill="#D9A45B"/><g stroke="#D9A45B" stroke-width="2" stroke-linecap="round"><path d="M122 8v-4M122 48v-4M104 26h-4M144 26h-4M110 14l-3-3M137 41l-3-3M134 14l3-3M107 41l3-3"/></g></g><ellipse cx="75" cy="136" rx="40" ry="7" fill="#E7E2D4"/><path d="M60 116h30l-4 20H64z" fill="#A67B5B"/><g class="tut-sprout"><rect x="72" y="82" width="6" height="36" rx="3" fill="#7A5A3A"/><circle cx="75" cy="70" r="22" fill="#6E9A5B"/><circle cx="58" cy="80" r="14" fill="#7FA96C"/><circle cx="92" cy="80" r="14" fill="#5E8A4E"/></g></svg><span class="tut-arrow">This is your home ↓</span></div>
       <h2 class="tut-title">Welcome to CloudClear</h2>
-      <p class="tut-copy">A quick 30-second tour. Six short steps, then you're in. You can replay this any time from <b>Settings</b>.</p>
+      <p class="tut-copy">A quick 30-second tour. Six short steps, then you're in. You can replay this any time from Settings.</p>
     </div>
 
     <div class="tut-step" data-tut-page="home">
@@ -430,7 +434,7 @@ footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px;color:v
 <script>
 const KEY='cloudclear_testlab_live_v1';
 const THEMES=[
- {id:'linen',name:'Linen',bg:'#FAF9F6',surface:'#FFFFFF',surface2:'#F1F0EB',ink:'#191C19',muted:'#6B706B',line:'#E2E0D8',accent:'#2F6B3A',soft:'#EAF0E8',dark:false},
+ {id:'linen',name:'Linen',bg:'#FAF9F6',surface:'#FFFFFF',surface2:'#F1F0EB',ink:'#191C19',muted:'#6B706B',line:'#E2E0D8',accent:'#A67B5B',soft:'#EAF0E8',dark:false},
  {id:'forest',name:'Forest',bg:'#F2F3EF',surface:'#FFFFFF',surface2:'#E6E9E0',ink:'#172017',muted:'#5F6B5F',line:'#D9DDD2',accent:'#1E4D2B',soft:'#E2EBDD',dark:false},
  {id:'clay',name:'Clay',bg:'#FAF6F2',surface:'#FFFFFF',surface2:'#F0E8E1',ink:'#211A17',muted:'#756A64',line:'#E6DAD2',accent:'#9A3F2C',soft:'#F3E6E0',dark:false},
  {id:'ochre',name:'Ochre',bg:'#FAF7EE',surface:'#FFFFFF',surface2:'#EFE9D6',ink:'#201D14',muted:'#716C5A',line:'#E3DCC4',accent:'#7A5E12',soft:'#EFE8CF',dark:false},
@@ -501,7 +505,8 @@ function render(){
  const el=elapsed(), df=daysFloat(), dInt=Math.floor(df);
  S.bestStreakDays=Math.max(S.bestStreakDays,dInt);
  const totalMs=S.lifetimeMs+el, totalDays=totalMs/86400000;
- const money=S.lifetimeMoney+df*S.dailySpend, puffs=Math.floor(S.lifetimePuffs+df*S.puffsPerDay);
+ const money=df*S.dailySpend, puffs=Math.floor(df*S.puffsPerDay);
+ const lifetimeMoney=S.lifetimeMoney+money, lifetimePuffs=S.lifetimePuffs+puffs;
  document.getElementById('daysBig').textContent=dInt;
  const s=Math.floor(el/1000);document.getElementById('tD').textContent=Math.floor(s/86400);document.getElementById('tH').textContent=Math.floor(s%86400/3600);document.getElementById('tM').textContent=Math.floor(s%3600/60);document.getElementById('tS').textContent=s%60;
  document.getElementById('timerText').textContent=new Date(S.quitDate).toLocaleString('en-GB')+' — you quit';
@@ -512,6 +517,7 @@ function render(){
  document.getElementById('cravingsBeaten').textContent=S.cravingsBeaten;
  document.getElementById('lifetimeTotal').textContent=Math.floor(totalDays)+' days';
  document.getElementById('bestStreak').textContent='Best streak: '+S.bestStreakDays+' days · Streak freezes: '+S.freezes;
+ document.getElementById('lifetimeMoney').textContent='Lifetime: '+fmtMoney(lifetimeMoney)+' saved · '+lifetimePuffs.toLocaleString('en-GB')+' puffs avoided';
  document.getElementById('wDays').textContent=dInt+' days';document.getElementById('wSub').textContent=fmtMoney(money)+' saved · '+puffs.toLocaleString()+' puffs avoided';
  // tree
  let stage=0;STAGES.forEach((st,i)=>{if(dInt>=st.day)stage=i});
@@ -539,6 +545,7 @@ function render(){
  // checkin
  const today=new Date().toISOString().slice(0,10);document.getElementById('checkinDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  const ci=S.checkins[today];if(ci){setVal('cravingLevel',ci.craving);setVal('checkinNote',ci.note||'');document.querySelectorAll('.mood').forEach(m=>m.classList.toggle('sel',m.dataset.mood===ci.mood));S.selectedMood=ci.mood;document.getElementById('checkinSaved').textContent='Checked in today — nice one.';}
+ const ch=document.getElementById('checkinHistory');if(ch){const keys=Object.keys(S.checkins).sort().reverse();ch.textContent='';if(!keys.length){const li=document.createElement('li');li.textContent='No check-ins yet — your first one will show here.';ch.appendChild(li);}else{keys.forEach(k=>{const c=S.checkins[k];const li=document.createElement('li');const b=document.createElement('b');b.style.color='var(--ink)';b.textContent=new Date(k+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});li.appendChild(b);li.appendChild(document.createTextNode(' — '+c.mood+' · craving '+c.craving+'/10'+(c.note?' · '+c.note:'')));ch.appendChild(li);});}}
  // why, settings, history
  setVal('whyInput',S.why||'');
  setVal('setQuit',S.quitDate.slice(0,16));setVal('setSpend',S.dailySpend);setVal('setPuffs',S.puffsPerDay);
@@ -551,19 +558,21 @@ function render(){
  save();
 }
 let toastTimer=null;
-function alertMsg(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400);}
+function alertMsg(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),4000);}
+document.getElementById('toast').addEventListener('click',()=>{clearTimeout(toastTimer);document.getElementById('toast').classList.remove('show');});
 let currentPage='home';
-function showPage(id){currentPage=id;document.querySelectorAll('[data-page-panel]').forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===id));document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});}
+function showPage(id){currentPage=id;['setQuit','setSpend','setPuffs','whyInput','treeNameInput','cravingLevel','checkinNote'].forEach(fid=>{const fel=document.getElementById(fid);if(fel)fel.dataset.dirty='';});document.querySelectorAll('[data-page-panel]').forEach(p=>p.classList.toggle('active',p.dataset.pagePanel===id));document.querySelectorAll('.tab-btn').forEach(b=>{const on=b.dataset.nav===id;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});window.scrollTo({top:0,behavior:'auto'});}
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.nav)));
-function setVal(id,v){const el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=v;}
+function setVal(id,v){const el=document.getElementById(id);if(el&&document.activeElement!==el&&el.dataset.dirty!=='1')el.value=v;}
+['setQuit','setSpend','setPuffs','whyInput','treeNameInput','cravingLevel','checkinNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{el.dataset.dirty='1';});});
 document.getElementById('beatBtn').onclick=()=>{S.cravingsBeaten++;save();render();};
 document.getElementById('sosBeat').onclick=()=>{S.cravingsBeaten++;save();render();};
 document.getElementById('sosBeat2').onclick=()=>{S.cravingsBeaten++;save();render();document.getElementById('sosDlg').close();};
-document.getElementById('saveTreeName').onclick=()=>{S.treeName=document.getElementById('treeNameInput').value.trim()||'Mochi';save();render();};
+document.getElementById('saveTreeName').onclick=()=>{S.treeName=document.getElementById('treeNameInput').value.trim()||'Mochi';document.getElementById('treeNameInput').dataset.dirty='';save();render();};
 document.querySelectorAll('.mood').forEach(m=>m.onclick=()=>{S.selectedMood=m.dataset.mood;document.querySelectorAll('.mood').forEach(x=>x.classList.toggle('sel',x===m));});
-document.getElementById('saveCheckin').onclick=()=>{const today=new Date().toISOString().slice(0,10);S.checkins[today]={mood:S.selectedMood||'Okay',craving:+document.getElementById('cravingLevel').value||3,note:document.getElementById('checkinNote').value};save();render();document.getElementById('checkinSaved').textContent='Saved. See you tomorrow for the next one.';};
-document.getElementById('saveWhy').onclick=()=>{S.why=document.getElementById('whyInput').value;save();render();};
-document.getElementById('saveSettings').onclick=()=>{const q=document.getElementById('setQuit').value;if(q)S.quitDate=new Date(q).toISOString();S.dailySpend=Math.max(0,+document.getElementById('setSpend').value||0);S.puffsPerDay=Math.max(0,+document.getElementById('setPuffs').value||0);save();render();};
+document.getElementById('saveCheckin').onclick=()=>{const today=new Date().toISOString().slice(0,10);S.checkins[today]={mood:S.selectedMood||'Okay',craving:+document.getElementById('cravingLevel').value||3,note:document.getElementById('checkinNote').value};['cravingLevel','checkinNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.dataset.dirty='';});save();render();document.getElementById('checkinSaved').textContent='Saved. See you tomorrow for the next one.';};
+document.getElementById('saveWhy').onclick=()=>{S.why=document.getElementById('whyInput').value;document.getElementById('whyInput').dataset.dirty='';save();render();};
+document.getElementById('saveSettings').onclick=()=>{const q=document.getElementById('setQuit').value;const oldQuit=S.quitDate;if(q)S.quitDate=new Date(q).toISOString();S.dailySpend=Math.max(0,+document.getElementById('setSpend').value||0);S.puffsPerDay=Math.max(0,+document.getElementById('setPuffs').value||0);if(q&&S.quitDate!==oldQuit){for(let i=S.history.length-1;i>=0;i--){if(S.history[i].label==='Quit started'){S.history[i].date=S.quitDate;break;}}}['setQuit','setSpend','setPuffs'].forEach(id=>{const el=document.getElementById(id);if(el)el.dataset.dirty='';});save();render();alertMsg('Settings saved.');};
 document.getElementById('sosBtn').onclick=()=>document.getElementById('sosDlg').showModal();
 document.getElementById('sosClose').onclick=()=>document.getElementById('sosDlg').close();
 let breatheTimer=null;
@@ -573,7 +582,7 @@ document.getElementById('cancelSlip').onclick=()=>document.getElementById('slipD
 document.getElementById('useFreeze').onclick=()=>{if(S.freezes<=0)return;S.freezes--;S.history.push({label:'Slip — streak freeze used',date:new Date().toISOString(),detail:'Streak and tree kept'});save();render();document.getElementById('slipDlg').close();};
 document.getElementById('confirmSlip').onclick=()=>{const d=Math.floor(daysFloat());S.lifetimeMs+=elapsed();S.lifetimeMoney+=daysFloat()*S.dailySpend;S.lifetimePuffs+=Math.floor(daysFloat()*S.puffsPerDay);S.history.push({label:'Slip — streak reset',date:new Date().toISOString(),detail:'Streak was '+d+' day(s)'});S.quitDate=new Date().toISOString();S.celebrated30=false;save();render();document.getElementById('slipDlg').close();};
 document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cloudclear-backup.json';a.click();};
-document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign(defaults(),JSON.parse(t));S.onboarded=true;save();render();}catch(err){}});};
+document.getElementById('importFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const data=JSON.parse(t);if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('not an object');S=Object.assign(defaults(),data);S.onboarded=true;save();render();alertMsg('Backup restored.');}catch(err){alertMsg('That backup file could not be read.');}e.target.value='';});};
 let resetArmed=false;document.getElementById('resetBtn').onclick=e=>{if(!resetArmed){resetArmed=true;e.target.textContent='Tap again to confirm — this clears everything';setTimeout(()=>{resetArmed=false;e.target.textContent='Start completely fresh';},4000);return;}localStorage.removeItem(KEY);S=defaults();save();openOnboard();render();};
 function openOnboard(){const n=new Date();n.setSeconds(0,0);document.getElementById('obQuit').value=n.toISOString().slice(0,16);document.getElementById('onboardDlg').showModal();}
 document.getElementById('obStart').onclick=()=>{const q=document.getElementById('obQuit').value;S.quitDate=q?new Date(q).toISOString():new Date().toISOString();S.dailySpend=Math.max(0,+document.getElementById('obSpend').value||6);S.puffsPerDay=Math.max(0,+document.getElementById('obPuffs').value||250);S.treeName=document.getElementById('obTree').value.trim()||'Mochi';S.why=document.getElementById('obWhy').value;S.onboarded=true;S.history.push({label:'Quit started',date:new Date().toISOString(),detail:S.treeName+' planted'});save();document.getElementById('onboardDlg').close();render();openTutorial();};
